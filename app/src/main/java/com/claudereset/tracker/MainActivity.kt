@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import com.claudereset.tracker.alarm.NotificationHelper
 import com.claudereset.tracker.ui.MainScreen
+import com.claudereset.tracker.ui.ThemeRevealContainer
 import com.claudereset.tracker.ui.TimerViewModel
 import com.claudereset.tracker.ui.theme.ClaudeResetTrackerTheme
 
@@ -20,8 +21,10 @@ class MainActivity : ComponentActivity() {
         NotificationHelper.createNotificationChannels(this)
 
         setContent {
-            ClaudeResetTrackerTheme {
-                MainScreen(viewModel = viewModel)
+            ThemeRevealContainer { isDarkTheme ->
+                ClaudeResetTrackerTheme(darkTheme = isDarkTheme) {
+                    MainScreen(viewModel = viewModel)
+                }
             }
         }
     }
