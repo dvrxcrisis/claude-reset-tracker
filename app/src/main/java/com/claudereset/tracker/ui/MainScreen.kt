@@ -132,6 +132,10 @@ fun MainScreen(viewModel: TimerViewModel) {
                         )
                     }
                 },
+                actions = {
+                        NightThemeToggleButton()
+                        Spacer(modifier = Modifier.width(12.dp))
+                    },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.background
                 )
